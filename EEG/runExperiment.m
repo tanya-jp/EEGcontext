@@ -2,7 +2,7 @@
 sca; close all; clear all;
 
 % Set this value to 1, 2, or 3 based on which stimulus set is being used
-which_set = 3;  
+which_set = 1;  
 
 % If you need to restart the experiment midway, set starting_stim to the
 % index of the stimulus you want to begin with; 1 to start from the
@@ -10,46 +10,72 @@ which_set = 3;
 starting_stim = 1;
 
 
-addpath('./utils');
+addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 %% Init setup with TDTRP
 
-addpath('./ActiveXExamples/Matlab');
-circuit = './playSound_dynamic_extended.rcx';
+addpath(fullfile(fileparts(mfilename('fullpath')), 'ActiveXExamples', 'Matlab'));
+circuit = fullfile(fileparts(mfilename('fullpath')), 'playSound_dynamic_extended.rcx');
 TDT = setupTDT(circuit);
 Fs_tdt = round(TDT.FS);
 npts = TDT.RP.GetTagSize('wav_data_left');
 
 %% Variables
-subjid = input("ID of the subject?: ", "s");
+% Build paths from this script's location, so it works whatever MATLAB's
+% current folder is.
+codedir = fileparts(mfilename('fullpath'));
+stimroot = fullfile(codedir, '..', 'stimulus');
 
-%savedir = '../data/test/';
-
-stimdir = ['../stimulus/', subjid, '/'] ;
-stimNames_path = 'stimNames.csv';
-
+stimNames_path = fullfile(codedir, 'stimNames.csv');
 stimFileNames = table2array(rows2vars(...
   readtable(stimNames_path, 'Delimiter', ','),...
   'VariableNamesSource', 'textName'));
-
 stimfiles = stimFileNames(:,which_set+1);
+
+% Ask for the subject ID until it matches a folder in ../stimulus/
+% (a numeric ID like 1 is also tried zero-padded, i.e. 01)
+while true
+    subjid = strtrim(input("ID of the subject?: ", "s"));
+    if ~isnan(str2double(subjid)) && ~isfolder(fullfile(stimroot, subjid))
+        subjid = sprintf('%02d', str2double(subjid));
+    end
+    if isfolder(fullfile(stimroot, subjid))
+        break
+    end
+    avail = dir(stimroot);
+    avail = {avail([avail.isdir] & ~startsWith({avail.name}, '.')).name};
+    fprintf('No folder "%s" in %s\nAvailable IDs: %s\n', ...
+        subjid, stimroot, strjoin(avail, ', '));
+end
+stimdir = fullfile(stimroot, subjid);
+
+% Check every stimulus of this set exists BEFORE the screen opens
+stimpaths = fullfile(stimdir, strcat(stimfiles, '.wav'));
+missing = stimpaths(~cellfun(@isfile, stimpaths));
+if ~isempty(missing)
+    error('Missing stimulus file(s):\n  %s', strjoin(missing, '\n  '));
+end
+fprintf('Subject %s, set %d: all %d stimulus files found.\n', ...
+    subjid, which_set, numel(stimpaths));
+
+%savedir = '../data/test/';
 %stimtargets = stimFileNames(:,which_set + 3);
 
 %savefile = ['subj' subjid '_.mat'];
 %savepath = [savedir savefile];
 
 
-instructionText_path = 'instructions.csv';
+instructionText_path = fullfile(codedir, 'instructions.csv');
 instructionTexts = rows2vars(...
   readtable(instructionText_path, 'Delimiter', ','),...
   'VariableNamesSource', 'textName');
 
 
-questionText_path = 'questions.csv';
+questionText_path = fullfile(codedir, 'questions.csv');
 questionTexts = rows2vars(...
   readtable(questionText_path, 'Delimiter', ','),...
   'VariableNamesSource', 'textName');
 
-ratingQuestionText_path = 'ratingQuestions.csv';
+ratingQuestionText_path = fullfile(codedir, 'ratingQuestions.csv');
 ratingQuestionTexts = rows2vars(...
   readtable(ratingQuestionText_path, 'Delimiter', ','),...
   'VariableNamesSource', 'textName');
@@ -100,7 +126,7 @@ for i_trial = starting_stim:n_trial
 
     stimfile = stimfiles{i_trial};
     %stimtarget = stimtargets{i_trial};
-    stimpath = [stimdir stimfile '.wav'];
+    stimpath = stimpaths{i_trial};
     
     dispLongTextWhileKeyIsUp(window, ['Press any key to begin Sound ',num2str(i_trial)], boundaryBox);
     
@@ -201,7 +227,7 @@ end
 T = table(setnumber_col, stimuli_name_col, q1_ans, q2_ans, q3_ans, q4_ans, ...
     'VariableNames', {'setnumber','stimuli_name','q1_ans','q2_ans','q3_ans','q4_ans'});
 
-outfile = 'ratingFeedback.csv';
+outfile = fullfile(codedir, 'ratingFeedback.csv');
 
 % Check if file exists (use exist for compatibility)
 file_exists = exist(outfile, 'file') == 2;
