@@ -1,8 +1,0 @@
-textName,text
-instruct_1,['Press spacebar to advance through these instructions']
-instruct_2,"['For each trial, attend to the designated speaker. You will need to answer two comprehension questions about the speech']"
-instruct_3,['Comprehension questions will be shown after each segment of the story (every ~4 minutes)']
-trial_c1,"['In this trial, you will be listening to story in a quiet condition. Press spacebar to begin']"
-trial_c2,"['In this trial, you will be listening to a story in a noisy condition. Press spacebar to begin']"
-tiral_c3,"['In this trial, you will be listening to a story in another noisy condition. Press spacebar to begin']"
-feedback,['Please take a moment to answer these quick questions about how you felt during this task. They can be answered on a 1-10 scale verbally']

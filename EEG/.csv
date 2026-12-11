@@ -1,0 +1,9 @@
+setnumber,stimuli_name,q1_ans,q2_ans,q3_ans,q4_ans
+2,the_big_sleep_5,7,9,NaN,NaN
+2,the_big_sleep_6,6,9,NaN,NaN
+2,the_big_sleep_7,8,9,NaN,NaN
+2,the_big_sleep_8,5,8,NaN,NaN
+3,the_big_sleep_9,5,8,0,0
+3,the_big_sleep_10,6,8,0,0
+3,the_big_sleep_11,7,4,0,0
+3,the_big_sleep_12,3,7,2,9

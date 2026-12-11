@@ -1,0 +1,52 @@
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+~$*
+
+# --- MATLAB ---
+*.asv
+*.m~
+*.mat
+
+# --- Audio: voices and stimuli (matched by file type, case-insensitive) ---
+# Uncompressed
+*.[wW][aA][vV]
+*.[wW][aA][vV][eE]
+*.[aA][iI][fF]
+*.[aA][iI][fF][fF]
+*.[aA][iI][fF][cC]
+*.[aA][uU]
+*.[sS][nN][dD]
+*.[pP][cC][mM]
+*.[rR][aA][wW]
+*.[cC][aA][fF]
+*.[wW]64
+*.[rR][fF]64
+# Compressed / lossless
+*.[mM][pP]3
+*.[mM]4[aA]
+*.[aA][aA][cC]
+*.[fF][lL][aA][cC]
+*.[oO][gG][gG]
+*.[oO][pP][uU][sS]
+*.[wW][mM][aA]
+*.[aA][lL][aA][cC]
+*.[aA][pP][eE]
+# Raw binary sample buffers (e.g. TDT .f32/.f16/.i16 noise and signal files)
+*.[fF]32
+*.[fF]16
+*.[fF]64
+*.[iI]16
+*.[iI]32
+
+# --- Archives of clips/stimuli ---
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# --- Stimulus folders (generated per-participant mixes, noisy versions) ---
+stimulus/
+Context_Use_EEG_Stimuli_with_Noise/
